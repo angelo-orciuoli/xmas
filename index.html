@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<style>html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}</style>
+<title>Our 2027 trip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fanwood+Text:ital@0;1&display=swap">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--ink:#1b1716;--red:#b3231b;--g:5px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:20px/1.42 "Fanwood Text","Iowan Old Style",Palatino,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;margin:0;line-height:1;letter-spacing:-.012em}
+p{margin:0}
+img{display:block;width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h2:focus{outline:0}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.txt{color:var(--red);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;min-height:44px;padding-block:8px}
+
+/* first page */
+#home{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#home h1{font-size:40px;padding-block:18px 14px}
+.strip{display:flex;gap:var(--g)}
+.strip img{flex:var(--k) 1 0;aspect-ratio:var(--k);object-fit:cover}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-block:var(--g)}
+.door{display:block;width:100%}
+.cell{position:relative;display:block;aspect-ratio:.46;overflow:hidden}
+.cell>img{height:100%;object-fit:cover}
+.hole{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);overflow:hidden;perspective:900px;border-radius:var(--arch);background:#120d0b}
+.hole>img{position:absolute;inset:0;height:100%;object-fit:cover}
+.hole::after{content:"";position:absolute;inset:0;box-shadow:inset 0 7px 14px #000a,inset 5px 0 10px #0007;pointer-events:none;opacity:0;transition:opacity .4s}
+.seen .hole::after,.open .hole::after{opacity:1}
+.leaf{position:absolute;top:0;bottom:0;transition:transform 1s cubic-bezier(.45,.05,.25,1);backface-visibility:hidden}
+.leaf img{height:100%}
+.l{left:0;width:var(--s);transform-origin:0 50%}
+.r{right:0;width:calc(100.3% - var(--s));transform-origin:100% 50%}
+.seen .l{transform:rotateY(-58deg)}.seen .r{transform:rotateY(58deg)}
+@media(hover:hover){.door:hover .l{transform:rotateY(-24deg)}.door:hover .r{transform:rotateY(24deg)}.seen:hover .l{transform:rotateY(-68deg)}.seen:hover .r{transform:rotateY(68deg)}}
+.door.open .l{transform:rotateY(-100deg)}.door.open .r{transform:rotateY(100deg)}
+.door b{display:block;font-weight:400;font-size:21px;line-height:1.1;padding:7px 2px 9px}
+.hint{padding-block:2px 14px}
+@media(min-width:900px){
+ #home{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 28px;padding:28px max(3vw,24px);min-height:100svh;align-items:start}
+ #home[hidden]{display:none}
+ #home h1{font-size:64px;padding:0 0 20px;grid-column:1}
+ .doors{grid-column:2;grid-row:1/3;width:min(57vw,calc(3*.46*84svh));margin:0}
+ .strip.a{grid-column:1;grid-row:2;flex-wrap:wrap}.strip.a img:nth-child(2){order:-1;flex:1 1 100%}
+ .side{grid-column:3;grid-row:1/3}.strip.b{flex-direction:column;max-width:290px}.strip.b img{flex:none}
+ #home .gut{padding-inline:0}
+}
+
+/* inside a door */
+.bar{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:6px}
+.bar .txt:not(:first-child){color:inherit}
+.hero{height:min(78svh,880px);object-fit:cover}
+.intro{display:grid;gap:12px;padding-block:22px 44px}
+h2{font-size:clamp(66px,13vw,150px);line-height:.86}
+.intro p{font-size:clamp(23px,2.4vw,30px);line-height:1.25;max-width:27em}
+.wide{max-width:1240px;margin:0 auto}
+.things{display:grid;gap:52px 0;padding-bottom:56px}
+.thing h3{font-size:33px;padding:14px 0 7px}
+.thing p{max-width:33em}
+.thing img{max-height:86svh;object-fit:cover}
+@media(max-width:759px){
+ .thing,.pair{margin-inline:calc(-1*max(5vw,16px))}.thing div{padding-inline:max(5vw,16px)}
+ .thing:nth-child(3n+2){margin-left:19%}.thing:nth-child(3n+2) div{padding-left:0}
+ .thing:nth-child(3n){margin-right:14%}
+}
+@media(min-width:760px){.things{grid-template-columns:repeat(12,minmax(0,1fr));gap:72px 32px;align-items:start}
+ .thing{grid-column:span 7}.thing:nth-child(2){grid-column:span 5;padding-top:120px}.thing:nth-child(3){grid-column:3/span 7}
+ .things.b .thing:nth-child(1){grid-column:span 5;padding-top:90px}.things.b .thing:nth-child(2){grid-column:span 7;padding-top:0}}
+.pair{padding-bottom:56px}
+.pair img{max-height:92svh;object-fit:cover}
+@media(min-width:760px){.pair{width:min(62%,760px);margin-left:auto}}
+.also{padding-bottom:60px}
+.also h3{font-size:33px;padding-bottom:16px}
+.also ul{list-style:none;margin:0;padding:0;columns:2 24em;column-gap:56px}
+.also li{break-inside:avoid;padding-bottom:17px;max-width:32em}
+.also i{font-size:22px}
+
+/* the walk */
+.walk{background:var(--c);color:var(--ci);padding-block:clamp(30px,5vw,70px)}
+.walk h3{font-size:clamp(42px,6vw,72px);padding-bottom:20px}
+.stage{display:grid;gap:18px}
+.stage>img{aspect-ratio:1;object-fit:cover}
+.say{font-size:clamp(25px,2.7vw,34px);line-height:1.2;max-width:20em}
+.walk .txt{color:inherit;font-size:23px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);width:100%}
+.ways img{aspect-ratio:4/5;object-fit:cover}
+.ways span{display:block;padding-top:7px;line-height:1.15;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.act{min-height:250px;display:grid;align-content:start;gap:14px;justify-items:start}
+@media(min-width:760px){.stage{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}.stage>img{aspect-ratio:5/4;max-height:80svh}.act{min-height:0}}
+
+.next{display:flex;flex-wrap:wrap;gap:var(--g);padding-block:44px calc(36px + env(safe-area-inset-bottom,0px))}
+.next button{flex:1 1 100px;max-width:210px}
+.next .cell{aspect-ratio:.62}
+.next b{display:block;font-weight:400;padding-top:7px;line-height:1.15}
+.note-link{display:block;font-size:26px;line-height:1.25;margin-top:34px}
+#portal{position:fixed;inset:0;z-index:20;pointer-events:none;background:#fff}
+#portal img{height:100%;object-fit:cover}
+
+dialog{border:0;padding:0;background:#fff;color:var(--ink);width:min(94vw,540px);max-height:94svh;margin:auto;overflow:auto}
+dialog::backdrop{background:#120d0be6}
+.sheet{padding:24px 24px 18px;font-size:23px;line-height:1.36}
+.sheet p{padding-bottom:.7em}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
+</style>
+
+</head>
+<body>
+<main id="home">
+  <h1 class="gut">Pick a door</h1>
+  <div class="strip a"><img src="img/us-home1.jpg" alt="The two of us in London" style="--k:.75"><img src="img/us-home2.jpg" alt="The two of us in Amsterdam" style="--k:1.8"><img src="img/us-home3.jpg" alt="The two of us at the museum" style="--k:.75"></div>
+  <div class="doors" id="doors"></div>
+  <div class="side"><div class="hint gut" id="hint"></div>
+  <div class="strip b"><img src="img/us-home4.jpg" alt="The two of us in the sun" style="--k:.75"><img src="img/us-home5.jpg" alt="You and the llama" style="--k:.76"></div></div>
+</main>
+<section id="room" hidden></section>
+<dialog id="note" aria-label="A note for you"><img src="img/us-note.jpg" alt="The two of us in the mountains"><div class="sheet">
+  <p>So that's all three.</p>
+  <p>Colorful streets, big views or very blue water. I'd be happy behind any of these doors, as long as I walk through it with you.</p>
+  <p>Let's go dream about it together.</p>
+  <p>Angelo</p>
+  <button class="txt" id="shut">Close</button></div></dialog>
+
+<script>
+{
+const T={
+ cartagena:{p:"c",name:"Cartagena",sub:"Old streets inside a stone wall, islands a boat ride away, and salsa.",
+  hole:"--x:14.32%;--y:7.27%;--w:71.08%;--h:84.28%;--s:51.3%;--arch:0",c:"#ef7358",ci:"#1b1716",
+  things:[
+   ["c-wall","Sit on the city wall","It took more than two hundred years to finish, and you can walk along the top of it. The Baluarte de Santo Domingo is the corner that faces the sea. We bring something cold, find a flat stone and stay until it's properly dark.","20% 50%"],
+   ["c-balcony","Walk the balcony streets","Coffee first at Café San Alberto on Plaza Santo Domingo, which grows its own beans. Then Calle del Curato and Calle de la Universidad, where flowers hang off every balcony."],
+   ["c-boat","Take a boat to Isla Grande","It's the main one of the Rosario Islands. Kayaks through the mangroves, snorkeling right off the shore, grilled fish with coconut rice and plantains. If we sleep there, there's a lagoon with plankton that light up around you when you swim."],
+   ["c-salsa","Learn salsa, then use it","A three-hour class on a rooftop: salsa, bachata and champeta, which is the local one. Then Café Havana in Getsemaní, where there's a live band and nobody cares how we look."],
+   ["c-roof","Eat above the roofs","Alyzia, on the sixth floor of the Movich hotel. You can see the dome of San Pedro, the bay and the whole old town from up there."],
+   ["c-p3","Ride a carriage around the old town","The horses have retired. The carriages are electric now, and they go past San Pedro Claver, Plaza de la Aduana and San Diego."]],
+  also:[["Plaza de la Trinidad","Dinner from the food carts, sitting on the curb, watching people dance cumbia and champeta."],["La Cocina de Pepina","Mote de queso, a yam and cheese soup, and beef cooked slowly in a dark sauce."],["Celele","The one fancy dinner. They do a salad made of flowers."],["Parque del Centenario","Sloths and monkeys live in the trees, in the middle of the city."],["Castillo San Felipe","The biggest fort the Spanish built in the Americas. We climb it for the view."]],
+  walk:[["c-p1","Coffee first. Then we walk without looking at a map."],["c-p2","The light goes gold up on the wall, and then the street splits."],["c-ride","The lamps are on and somebody is playing music around the corner."],["c-p4","Nobody else on this street. We slow down."]],ways:["Toward the music","Toward the quiet"]},
+ rio:{p:"r",name:"Rio",sub:"A beach city with a jungle growing through the middle of it.",
+  hole:"--x:8.72%;--y:9.85%;--w:82.45%;--h:77.61%;--s:48.9%;--arch:50% 50% 0 0/7% 7% 0 0",c:"#1d4a45",ci:"#fff",
+  things:[
+   ["r-ipanema","Watch the sun go from Arpoador","A big flat rock between Ipanema and Copacabana that anyone can climb. When the sun drops, the whole rock claps, and I want to be there clapping with you.","70% 50%"],
+   ["r-sugar","Go up Sugarloaf the fun way","We skip the first cable car and hike Morro da Urca, about half an hour through jungle with wild monkeys in the trees. Then the cable car for the last stretch to the top."],
+   ["r-christ","Take the train to Christ the Redeemer","A little cog train climbs through the Tijuca forest from Cosme Velho. If the clouds are low he disappears and comes back."],
+   ["r-fall","Swim under the trees in Tijuca","Cachoeira do Horto is a swimming hole between two big stones, inside the national park. We hike in, jump in, regret it for ten seconds and then don't want to get out."],
+   ["r-lapa","Ride the yellow tram to Santa Teresa","It crosses the top of the Lapa arches and climbs into the hills. We get off for Parque das Ruínas, a socialite's mansion that sat abandoned for forty years and became a lookout, then a drink at Agô with ginger foam on top."],
+   ["r-drink","Do nothing at Posto 9","Two chairs on Ipanema, caipirinhas, a bowl of açaí. We could also try beach tennis, badly.","48% 50%"]],
+  also:[["Carioca da Gema","A house in Lapa with live samba and chorinho."],["Pedra do Sal","Samba out in the street, in the part of the port called Little Africa."],["Mureta da Urca","Shrimp pastel and a beer from Bar Urca, sitting on the sea wall with everyone else."],["Parque Lage","Coffee in the courtyard of an old mansion."],["The lagoon","Pedal boats on Lagoa Rodrigo de Freitas. I'll steer. You can also steer."],["Feira da Glória","A huge street market with records, food stalls and a samba circle."]],
+  walk:[["r-p1","Sand in our shoes already."],["r-p2","The clouds come in gold under the statue. Then the path splits."],["r-p3","You can hear the drums before you can see the street."],["r-p4","We stay up here so long that we miss dinner."]],ways:["Down to the city","Stay up here"]},
+ bahamas:{p:"b",name:"Bahamas",sub:"The Exumas: a long string of small islands, most of them empty.",
+  hole:"--x:9.15%;--y:18.05%;--w:82.19%;--h:67.37%;--s:100%;--arch:0",c:"#a7a9c4",ci:"#1b1716",
+  things:[
+   ["b-pigs","Meet the swimming pigs","They live on the beach at Big Major Cay. When they hear a boat they swim out to see if you brought lunch.","35% 50%"],
+   ["b-reef","Snorkel into Thunderball Grotto","A sea cave near Staniel Cay, named after the Bond film. You swim in at low tide, look up, and the light comes down through the ceiling."],
+   ["b-ray","Spend a day at Chat 'N' Chill","A beach bar on Stocking Island that you can only reach by boat. Conch from the shack, volleyball we'll lose, and stingrays that wait in the shallows for leftovers.","50% 80%"],
+   ["b-cancer","Stand on the Tropic of Cancer","There's a marker on the steps down to the beach on Little Exuma. Afterwards, Santanna's down the road for lobster that Mr. Rolle catches and grills himself, and rum cake from Mommy's Bakery next door.","60% 60%"],
+   ["b-bar","Get left on a sandbar","At low tide the sea pulls back and there's an island that wasn't there before. We ask the boat to come back later."],
+   ["b-water","Float through Shroud Cay","It's inside the Exuma Cays Land and Sea Park, protected since 1958. There's a current there that carries you around like a whirlpool.","70% 50%"]],
+  also:[["Compass Cay","Nurse sharks gather around the dock."],["Allen's Cay","Rock iguanas, on their own island."],["The Fish Fry","Beach shacks outside George Town with fried fish and barbecue."],["Coco Plum Beach","Sand dollars at low tide, palm trees for shade."],["The resort itself","A cabana, a massage for two, dinner on the sand. Some of this trip should be nothing."]],
+  walk:[["b-p1","We leave our shoes at the top of the boardwalk.","50% 60%"],["b-p2","You float. I hold the towels. Then the beach goes two ways.","50% 35%"],["b-p3","Pink sky, sails down, nowhere to be.","50% 85%"],["b-p4","A whole row of empty chairs. We take two.","50% 80%"]],ways:["Get on the boat","Stay on the beach"]}
+};
+const KEYS=Object.keys(T),$=q=>document.querySelector(q),src=f=>`img/${f}.jpg`,at=p=>p?` style="object-position:${p}"`:"";
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let seen=[];try{seen=JSON.parse(localStorage.getItem("doors")||"[]").filter(k=>T[k])}catch{}
+const all=()=>seen.length===KEYS.length;
+
+$("#doors").innerHTML=KEYS.map(k=>{const d=T[k];return `<button class="door" id="door-${k}" data-k="${k}" aria-label="Open the door to ${d.name}"><span class="cell"><img src="${src("door-"+d.p)}" alt=""><span class="hole" style="${d.hole}"><img src="${src(d.p+"-hero")}" alt=""><span class="leaf l"><img src="${src("door-"+d.p+"1")}" alt=""></span>${d.p==="b"?"":`<span class="leaf r"><img src="${src("door-"+d.p+"2")}" alt=""></span>`}</span></span><b>${d.name}</b></button>`}).join("");
+
+function street(){
+  for(const k of KEYS){const b=$("#door-"+k);b.classList.remove("open");b.classList.toggle("seen",seen.includes(k))}
+  $("#hint").innerHTML=all()?`<button class="txt" data-note>I left you a note</button>`:`<p>${["You can open all three, in any order.","Two more.","One more."][seen.length]}</p>`;
+}
+function room(k){
+  const d=T[k],rest=KEYS.filter(o=>o!==k);
+  const thing=([f,h,t,p])=>`<article class="thing"><img src="${src(f)}" alt="" loading="lazy"${at(p)}><div><h3>${h}</h3><p>${t}</p></div></article>`;
+  $("#room").innerHTML=`<nav class="bar gut"><button class="txt" data-go="">Back to the doors</button>${rest.map(o=>`<button class="txt" data-go="${o}">${T[o].name}</button>`).join("")}</nav>
+  <img class="hero" src="${src(d.p+"-hero")}" alt="${d.name}">
+  <div class="gut"><div class="wide"><div class="intro"><h2 tabindex="-1">${d.name}</h2><p>${d.sub}</p></div>
+   <div class="things">${d.things.slice(0,3).map(thing).join("")}</div>
+   <div class="pair"><img src="${src("us-"+k+"1")}" alt="The two of us" loading="lazy"></div>
+   <div class="things b">${d.things.slice(3).map(thing).join("")}</div>
+   <div class="also"><h3>Also</h3><ul>${d.also.map(([n,t])=>`<li><i>${n}.</i> ${t}</li>`).join("")}</ul></div></div></div>
+  <section class="walk gut" id="walk" style="--c:${d.c};--ci:${d.ci}"><div class="wide"><h3>Walk with me</h3><div class="stage" id="stage"></div></div></section>
+  <div class="gut"><div class="wide">${all()?`<button class="txt note-link" data-note>That was the last door. I left you a note.</button>`:""}
+   <div class="next">${rest.map(o=>`<button data-go="${o}"><span class="cell"><img src="${src("door-"+T[o].p)}" alt=""></span><b>${seen.includes(o)?"Back to":"Next,"} ${T[o].name}</b></button>`).join("")}<button data-go=""><span class="cell"><img src="${src("us-"+k+"2")}" alt="The two of us"></span><b>All three doors</b></button></div></div></div>`;
+}
+function walk(k){
+  const d=T[k],been=new Set(),box=$("#stage");
+  const step=n=>{
+    const [f,line,p]=d.walk[n];if(n===0)been.clear();if(n>1)been.add(n);
+    const act=n===0?`<button class="txt" data-step="1">Keep walking</button>`
+     :n===1?`<div class="ways">${[2,3].map(i=>`<button data-step="${i}"><img src="${src(d.walk[i][0])}" alt=""${at(d.walk[i][2])}><span>${d.ways[i-2]}</span></button>`).join("")}</div>`
+     :been.size<2?`<button class="txt" data-step="${5-n}">Go back and take the other one</button>`:`<p>Those are both of them. I'd do either.</p><button class="txt" data-step="0">Walk it again</button>`;
+    box.innerHTML=`<img src="${src(f)}" alt=""${at(p)}><div class="act"><p class="say" aria-live="polite">${line}</p>${act}</div>`;
+    if(!calm)box.firstElementChild.animate([{opacity:0},{opacity:1}],{duration:700,easing:"ease-out"});
+  };
+  box.onclick=e=>{const b=e.target.closest("[data-step]");if(!b)return;step(+b.dataset.step);
+    if($("#walk").getBoundingClientRect().top<-40)$("#walk").scrollIntoView({behavior:calm?"auto":"smooth"})};
+  step(0);
+}
+function render(focus){
+  const k=location.hash.slice(1),inn=!!T[k];
+  if(inn&&!seen.includes(k)){seen.push(k);try{localStorage.setItem("doors",JSON.stringify(seen))}catch{}}
+  if(inn){room(k);walk(k)}else street();
+  $("#home").hidden=inn;$("#room").hidden=!inn;
+  scrollTo(0,0);
+  if(focus&&inn)$("#room h2").focus({preventScroll:true});
+}
+let busy=false;const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function enter(k){
+  if(busy)return;if(calm){location.hash=k;return}
+  busy=true;
+  const b=$("#door-"+k);b.classList.add("open");await wait(760);
+  const q=b.querySelector(".hole").getBoundingClientRect(),w=document.documentElement.clientWidth,h=innerHeight;
+  const p=document.createElement("div");p.id="portal";p.innerHTML=`<img src="${src(T[k].p+"-hero")}" alt="">`;document.body.append(p);
+  try{await p.animate([{clipPath:`inset(${Math.max(0,q.top)}px ${w-q.right}px ${Math.max(0,h-q.bottom)}px ${q.left}px)`},{clipPath:"inset(0px 0px 0px 0px)"}],{duration:720,easing:"cubic-bezier(.6,0,.2,1)",fill:"forwards"}).finished}catch{}
+  location.hash=k;await wait(80);
+  try{await p.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"}).finished}catch{}
+  p.remove();busy=false;
+}
+document.addEventListener("click",e=>{
+  const h=e.target.closest(".door"),g=e.target.closest("[data-go]");
+  if(h)enter(h.dataset.k);
+  else if(g)location.hash=g.dataset.go||"doors";
+  else if(e.target.closest("[data-note]")){$("#note").showModal();$("#note").scrollTop=0}
+  else if(e.target.closest("#shut")||e.target.id==="note")$("#note").close();
+});
+addEventListener("hashchange",()=>render(true));
+render();
+}
+</script>
+
+</body>
+</html>
