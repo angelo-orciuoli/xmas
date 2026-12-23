@@ -4,25 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noimageindex">
+<meta property="og:title" content="London, Amsterdam, Buenos Aires. Where next?">
+<meta property="og:description" content="Pick a door.">
+<meta property="og:image" content="https://angelo-orciuoli.github.io/xmas/img/doors.jpg">
+<meta property="og:url" content="https://angelo-orciuoli.github.io/xmas/">
+<meta name="twitter:card" content="summary_large_image">
 <style>html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}</style>
 <title>Our 2027 trip</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fanwood+Text:ital@0;1&display=swap">
 <style>
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--ink:#1b1716;--red:#b3231b;--g:5px}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--ink:#1b1716;--red:#b3231b;--g:5px;--m:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:20px/1.42 "Fanwood Text","Iowan Old Style",Palatino,Georgia,serif;overflow-x:clip}
-h1,h2,h3{font-weight:400;margin:0;line-height:1;letter-spacing:-.012em}
+h1,h2,h3,h4{font-weight:400;margin:0;line-height:1;letter-spacing:-.012em;text-wrap:balance}
 p{margin:0}
 img{display:block;width:100%}
+a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 h2:focus{outline:0}
 .gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wide{max-width:1240px;margin:0 auto}
 .txt{color:var(--red);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;min-height:44px;padding-block:8px}
 
 /* first page */
 #home{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
-#home h1{font-size:40px;padding-block:18px 14px}
+.head{padding-block:18px 14px;display:grid;gap:8px}
+h1{font-size:34px;line-height:1.05}
 .strip{display:flex;gap:var(--g)}
 .strip img{flex:var(--k) 1 0;aspect-ratio:var(--k);object-fit:cover}
 .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-block:var(--g)}
@@ -45,7 +53,7 @@ h2:focus{outline:0}
 @media(min-width:900px){
  #home{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 28px;padding:28px max(3vw,24px);min-height:100svh;align-items:start}
  #home[hidden]{display:none}
- #home h1{font-size:64px;padding:0 0 20px;grid-column:1}
+ .head{padding:0 0 22px;grid-column:1}h1{font-size:clamp(30px,2.75vw,46px)}
  .doors{grid-column:2;grid-row:1/3;width:min(57vw,calc(3*.46*84svh));margin:0}
  .strip.a{grid-column:1;grid-row:2;flex-wrap:wrap}.strip.a img:nth-child(2){order:-1;flex:1 1 100%}
  .side{grid-column:3;grid-row:1/3}.strip.b{flex-direction:column;max-width:290px}.strip.b img{flex:none}
@@ -55,31 +63,50 @@ h2:focus{outline:0}
 /* inside a door */
 .bar{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:6px}
 .bar .txt:not(:first-child){color:inherit}
-.hero{height:min(78svh,880px);object-fit:cover}
-.intro{display:grid;gap:12px;padding-block:22px 44px}
+.hero{height:min(74svh,820px);object-fit:cover}
+.intro{display:grid;gap:12px;padding-block:22px 34px}
 h2{font-size:clamp(66px,13vw,150px);line-height:.86}
 .intro p{font-size:clamp(23px,2.4vw,30px);line-height:1.25;max-width:27em}
-.wide{max-width:1240px;margin:0 auto}
-.things{display:grid;gap:52px 0;padding-bottom:56px}
-.thing h3{font-size:33px;padding:14px 0 7px}
-.thing p{max-width:33em}
-.thing img{max-height:86svh;object-fit:cover}
+.n{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--ink);color:#fff;font-size:16px;line-height:1;letter-spacing:0;font-style:normal}
+
+/* the map */
+.map{position:relative;margin-inline:calc(-1*var(--m));overflow:hidden}
+.map img{height:auto}
+.map i{position:absolute;transform:translate(-50%,-50%);font-size:clamp(15px,1.7vw,22px);line-height:1;color:#1b1716c4;white-space:nowrap;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);padding:9px;display:block}
+.pin .n{box-shadow:0 0 0 2px #fff;transition:background .15s}
+.pin:hover .n,.pin:focus-visible .n{background:var(--red)}
+.mapcap{font-size:16px;color:#5d5552;padding-block:8px 48px;display:flex;flex-wrap:wrap;gap:0 18px;justify-content:space-between}
+@media(min-width:760px){.map{margin-inline:0}.mapwrap{max-width:900px}}
+
+/* what's there */
+.sec{padding-bottom:58px}
+.sec>h3{font-size:clamp(46px,6.4vw,84px);padding-bottom:22px}
+.lead{max-width:33em;padding-bottom:26px;margin-top:-6px}
+.things{display:grid;gap:44px 0}
+.it h4{font-size:30px;line-height:1.05;display:flex;gap:10px;align-items:first baseline}
+.it h4 .n{flex:none;transform:translateY(-3px)}
+.it p{max-width:32em;padding-top:7px}
+.where{display:inline-block;font-style:italic;font-size:18px;line-height:1.25;padding-block:9px;text-underline-offset:3px;text-decoration-thickness:1px;color:#5d5552}
+.thing div{padding-top:14px}
+.thing img{max-height:84svh;object-fit:cover}
+.rows{display:grid;gap:26px 56px}
+.things+.rows{margin-top:44px}
+.it:target h4,.it.hit h4{color:var(--red)}
+.it{scroll-margin-top:18px}
 @media(max-width:759px){
- .thing,.pair{margin-inline:calc(-1*max(5vw,16px))}.thing div{padding-inline:max(5vw,16px)}
- .thing:nth-child(3n+2){margin-left:19%}.thing:nth-child(3n+2) div{padding-left:0}
- .thing:nth-child(3n){margin-right:14%}
+ .thing,.pair{margin-inline:calc(-1*var(--m))}.thing div,.pair p{padding-inline:var(--m)}
+ .thing:nth-child(3n+2){margin-left:16%}.thing:nth-child(3n+2) div{padding-left:0}
+ .thing:nth-child(3n){margin-right:12%}
 }
-@media(min-width:760px){.things{grid-template-columns:repeat(12,minmax(0,1fr));gap:72px 32px;align-items:start}
- .thing{grid-column:span 7}.thing:nth-child(2){grid-column:span 5;padding-top:120px}.thing:nth-child(3){grid-column:3/span 7}
- .things.b .thing:nth-child(1){grid-column:span 5;padding-top:90px}.things.b .thing:nth-child(2){grid-column:span 7;padding-top:0}}
-.pair{padding-bottom:56px}
+@media(min-width:760px){.rows{grid-template-columns:1fr 1fr}
+ .things{grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 32px;align-items:start}
+ .thing{grid-column:span 7}.thing:nth-child(even){grid-column:span 5;padding-top:90px}.thing:only-child{grid-column:span 8}
+ .thing:nth-child(3):last-child{grid-column:3/span 7}}
+.pair{padding-bottom:58px}
 .pair img{max-height:92svh;object-fit:cover}
-@media(min-width:760px){.pair{width:min(62%,760px);margin-left:auto}}
-.also{padding-bottom:60px}
-.also h3{font-size:33px;padding-bottom:16px}
-.also ul{list-style:none;margin:0;padding:0;columns:2 24em;column-gap:56px}
-.also li{break-inside:avoid;padding-bottom:17px;max-width:32em}
-.also i{font-size:22px}
+.pair p{font-style:italic;padding-top:9px;color:#5d5552}
+@media(min-width:760px){.pair{width:min(58%,700px);margin-left:auto}}
 
 /* the walk */
 .walk{background:var(--c);color:var(--ci);padding-block:clamp(30px,5vw,70px)}
@@ -94,6 +121,9 @@ h2{font-size:clamp(66px,13vw,150px);line-height:.86}
 .act{min-height:250px;display:grid;align-content:start;gap:14px;justify-items:start}
 @media(min-width:760px){.stage{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}.stage>img{aspect-ratio:5/4;max-height:80svh}.act{min-height:0}}
 
+.before{padding-top:48px}
+.before h3{font-size:clamp(36px,4.6vw,58px);padding-bottom:14px}
+.before p{font-size:clamp(22px,2.1vw,26px);line-height:1.36;max-width:28em}
 .next{display:flex;flex-wrap:wrap;gap:var(--g);padding-block:44px calc(36px + env(safe-area-inset-bottom,0px))}
 .next button{flex:1 1 100px;max-width:210px}
 .next .cell{aspect-ratio:.62}
@@ -112,59 +142,96 @@ dialog::backdrop{background:#120d0be6}
 </head>
 <body>
 <main id="home">
-  <h1 class="gut">Pick a door</h1>
-  <div class="strip a"><img src="img/us-home1.jpg" alt="The two of us in London" style="--k:.75"><img src="img/us-home2.jpg" alt="The two of us in Amsterdam" style="--k:1.8"><img src="img/us-home3.jpg" alt="The two of us at the museum" style="--k:.75"></div>
+  <div class="head gut"><h1>London, Amsterdam, Buenos Aires. Where next?</h1></div>
+  <div class="strip a"><img src="img/us-home1.jpg" alt="The two of us in London" style="--k:.75"><img src="img/us-home2.jpg" alt="The two of us in Amsterdam" style="--k:1.8"><img src="img/us-home3.jpg" alt="The two of us in Buenos Aires" style="--k:.75"></div>
   <div class="doors" id="doors"></div>
   <div class="side"><div class="hint gut" id="hint"></div>
   <div class="strip b"><img src="img/us-home4.jpg" alt="The two of us in the sun" style="--k:.75"><img src="img/us-home5.jpg" alt="You and the llama" style="--k:.76"></div></div>
 </main>
 <section id="room" hidden></section>
 <dialog id="note" aria-label="A note for you"><img src="img/us-note.jpg" alt="The two of us in the mountains"><div class="sheet">
-  <p>So that's all three.</p>
-  <p>Colorful streets, big views or very blue water. I'd be happy behind any of these doors, as long as I walk through it with you.</p>
-  <p>Let's go dream about it together.</p>
+  <p>That's all three, and I couldn't narrow it down on my own.</p>
+  <p>I can see you in the yellow beret in Cartagena. I want to look at Rio from the top of that rock with you. And after the llama, I think the pigs in the Bahamas should be nervous.</p>
+  <p>Tell me which one you keep thinking about.</p>
   <p>Angelo</p>
   <button class="txt" id="shut">Close</button></div></dialog>
 
 <script>
 {
+// One entry per stop: n name, t text, w address line, q map search, p pin on the map [x%, y%], f photo, o photo crop
 const T={
- cartagena:{p:"c",name:"Cartagena",sub:"Old streets inside a stone wall, islands a boat ride away, and salsa.",
+ cartagena:{p:"c",name:"Cartagena",sub:"The old city sits inside a stone wall and you can walk all of it. Getsemaní, where the music is, is ten minutes away on foot. The islands are out past the harbor.",
   hole:"--x:14.32%;--y:7.27%;--w:71.08%;--h:84.28%;--s:51.3%;--arch:0",c:"#ef7358",ci:"#1b1716",
-  things:[
-   ["c-wall","Sit on the city wall","It took more than two hundred years to finish, and you can walk along the top of it. The Baluarte de Santo Domingo is the corner that faces the sea. We bring something cold, find a flat stone and stay until it's properly dark.","20% 50%"],
-   ["c-balcony","Walk the balcony streets","Coffee first at Café San Alberto on Plaza Santo Domingo, which grows its own beans. Then Calle del Curato and Calle de la Universidad, where flowers hang off every balcony."],
-   ["c-boat","Take a boat to Isla Grande","It's the main one of the Rosario Islands. Kayaks through the mangroves, snorkeling right off the shore, grilled fish with coconut rice and plantains. If we sleep there, there's a lagoon with plankton that light up around you when you swim."],
-   ["c-salsa","Learn salsa, then use it","A three-hour class on a rooftop: salsa, bachata and champeta, which is the local one. Then Café Havana in Getsemaní, where there's a live band and nobody cares how we look."],
-   ["c-roof","Eat above the roofs","Alyzia, on the sixth floor of the Movich hotel. You can see the dome of San Pedro, the bay and the whole old town from up there."],
-   ["c-p3","Ride a carriage around the old town","The horses have retired. The carriages are electric now, and they go past San Pedro Claver, Plaza de la Aduana and San Diego."]],
-  also:[["Plaza de la Trinidad","Dinner from the food carts, sitting on the curb, watching people dance cumbia and champeta."],["La Cocina de Pepina","Mote de queso, a yam and cheese soup, and beef cooked slowly in a dark sauce."],["Celele","The one fancy dinner. They do a salad made of flowers."],["Parque del Centenario","Sloths and monkeys live in the trees, in the middle of the city."],["Castillo San Felipe","The biggest fort the Spanish built in the Americas. We climb it for the view."]],
+  labels:[["Caribbean Sea",13,16],["San Diego",67,24],["Getsemaní",66,75]],cap:"The thick black line is the old city wall.",
+  pair:"You should bring this dress.",
+  secs:[
+   {h:"Stay",it:[{n:"Amarla",t:"An old townhouse in the walled city with only seven rooms. There's a pool on the roof that never closes, and breakfast comes with the room.",w:"Calle Ayos 4-29",q:"Amarla Boutique Hotel Cartagena",p:[40.2,46.5]}]},
+   {h:"Walk",it:[
+    {n:"The city wall",f:"c-wall",o:"20% 50%",t:"They started building it in 1586 and finished in 1796, and you can walk along the top. The Baluarte de Santo Domingo is the corner that looks straight out to sea. We sit there until the light goes.",w:"Baluarte de Santo Domingo",q:"Baluarte de Santo Domingo Cartagena",p:[16.1,43.9]},
+    {n:"San Alberto, then the balconies",f:"c-balcony",t:"Coffee first. San Alberto grows its own, up in the mountains. Then Calle de la Universidad and Calle del Curato, which is where the flowers are.",w:"Plaza de Santo Domingo",q:"Café San Alberto Plaza Santo Domingo Cartagena",p:[31,49.5]},
+    {n:"The carriage loop",f:"c-p3",t:"The city retired the horses last year and the carriages run on batteries now. The loop goes past the clock tower, San Pedro Claver and up into San Diego.",w:"Plaza de los Coches",q:"Plaza de los Coches Cartagena",p:[50.6,55.5]},
+    {n:"Plaza Fernández de Madrid",t:"A small square with big shade trees. In Love in the Time of Cholera, this is where Florentino sits on a bench pretending to read, hoping Fermina will walk by.",w:"San Diego",q:"Plaza Fernández de Madrid Cartagena",p:[57.5,31]}]},
+   {h:"Eat",it:[
+    {n:"Dinner above the roofs",f:"c-roof",o:"50% 30%",t:"Alyzia, on the sixth floor of the Movich hotel. You look across the old roofs to the dome of San Pedro and the bay behind it.",w:"Calle Vélez Daníes 4-39",q:"Movich Hotel Cartagena de Indias rooftop",p:[40.8,58.5]},
+    {n:"The food carts",f:"c-cart",t:"Fruit carts all over the old town, and at night the fried things come out in Plaza de la Trinidad. You eat on the church steps, and there are usually people dancing cumbia or champeta.",w:"Plaza de la Trinidad, Getsemaní",q:"Plaza de la Trinidad Getsemaní Cartagena",p:[80,77]},
+    {n:"Celele",t:"The one big dinner. It made the World's 50 Best list this year. Get the flower salad, which comes with pickled cashews.",w:"Calle del Espíritu Santo, Getsemaní",q:"Celele Cartagena",p:[88.5,58]},
+    {n:"La Cocina de Pepina",t:"Lunch. Mote de queso, which is a yam and cheese soup, and posta cartagenera, beef cooked in a dark sauce.",w:"Callejón Vargas, Getsemaní",q:"La Cocina de Pepina Cartagena",p:[66.2,87]},
+    {n:"La Cevichería",t:"Order the ceviche mixto. It's two minutes from the plaza in the book.",w:"Calle Stuart, San Diego",q:"La Cevichería Cartagena",p:[60.2,16.8]}]},
+   {h:"Dance",it:[
+    {n:"Café Havana",f:"c-salsa",t:"We take a class first, three hours on a rooftop: salsa, bachata, and champeta, which is from here. Then we come and use it. They've had a live band since 2006. Ask for Joe Arroyo, who was born in this city.",w:"Calle de la Media Luna, Getsemaní",q:"Café Havana Cartagena",p:[79,63.5]}]},
+   {h:"Swim",it:[
+    {n:"Isla Grande",f:"c-boat",t:"About 45 minutes by boat, in the Rosario Islands. I'd sleep over at San Pedro de Majagua, which has seventeen rooms. Kayaks through the mangroves, snorkeling, fish with coconut rice. Five minutes from the hotel there's a lagoon called Laguna Encantada where the water lights up when you move your hands, and the day boats have gone home by then.",w:"Islas del Rosario",q:"Hotel San Pedro de Majagua Isla Grande"}]}],
+  before:"We both read Love in the Time of Cholera. García Márquez kept a house here, facing the sea, and they say it's the one he gave Fermina in the book.",
   walk:[["c-p1","Coffee first. Then we walk without looking at a map."],["c-p2","The light goes gold up on the wall, and then the street splits."],["c-ride","The lamps are on and somebody is playing music around the corner."],["c-p4","Nobody else on this street. We slow down."]],ways:["Toward the music","Toward the quiet"]},
- rio:{p:"r",name:"Rio",sub:"A beach city with a jungle growing through the middle of it.",
+ rio:{p:"r",name:"Rio",sub:"A beach city with mountains and a national park inside it. You can be under a waterfall and on the sand the same afternoon.",
   hole:"--x:8.72%;--y:9.85%;--w:82.45%;--h:77.61%;--s:48.9%;--arch:50% 50% 0 0/7% 7% 0 0",c:"#1d4a45",ci:"#fff",
-  things:[
-   ["r-ipanema","Watch the sun go from Arpoador","A big flat rock between Ipanema and Copacabana that anyone can climb. When the sun drops, the whole rock claps, and I want to be there clapping with you.","70% 50%"],
-   ["r-sugar","Go up Sugarloaf the fun way","We skip the first cable car and hike Morro da Urca, about half an hour through jungle with wild monkeys in the trees. Then the cable car for the last stretch to the top."],
-   ["r-christ","Take the train to Christ the Redeemer","A little cog train climbs through the Tijuca forest from Cosme Velho. If the clouds are low he disappears and comes back."],
-   ["r-fall","Swim under the trees in Tijuca","Cachoeira do Horto is a swimming hole between two big stones, inside the national park. We hike in, jump in, regret it for ten seconds and then don't want to get out."],
-   ["r-lapa","Ride the yellow tram to Santa Teresa","It crosses the top of the Lapa arches and climbs into the hills. We get off for Parque das Ruínas, a socialite's mansion that sat abandoned for forty years and became a lookout, then a drink at Agô with ginger foam on top."],
-   ["r-drink","Do nothing at Posto 9","Two chairs on Ipanema, caipirinhas, a bowl of açaí. We could also try beach tennis, badly.","48% 50%"]],
-  also:[["Carioca da Gema","A house in Lapa with live samba and chorinho."],["Pedra do Sal","Samba out in the street, in the part of the port called Little Africa."],["Mureta da Urca","Shrimp pastel and a beer from Bar Urca, sitting on the sea wall with everyone else."],["Parque Lage","Coffee in the courtyard of an old mansion."],["The lagoon","Pedal boats on Lagoa Rodrigo de Freitas. I'll steer. You can also steer."],["Feira da Glória","A huge street market with records, food stalls and a samba circle."]],
-  walk:[["r-p1","Sand in our shoes already."],["r-p2","The clouds come in gold under the statue. Then the path splits."],["r-p3","You can hear the drums before you can see the street."],["r-p4","We stay up here so long that we miss dinner."]],ways:["Down to the city","Stay up here"]},
- bahamas:{p:"b",name:"Bahamas",sub:"The Exumas: a long string of small islands, most of them empty.",
+  labels:[["Tijuca forest",31,53],["Ipanema",50,87],["Copacabana",85,71],["Santa Teresa",60,24],["Atlantic Ocean",44,96]],cap:"The green is all forest, right in the middle of the city.",
+  pair:"Arpoador is a rock too, but with a beach at the bottom.",
+  secs:[
+   {h:"Stay",it:[{n:"Hotel Arpoador",t:"Forty-nine rooms at the very end of Ipanema. The restaurant opens onto the sand, and the rock where everyone watches the sunset is next door.",w:"Rua Francisco Otaviano 177",q:"Hotel Arpoador Rio de Janeiro",p:[67.2,83.4]}]},
+   {h:"Climb",it:[
+    {n:"Arpoador",f:"r-ipanema",o:"70% 50%",t:"A flat rock between Ipanema and Copacabana. Half the neighborhood climbs up at the end of the day, and when the sun goes behind the mountains they clap for it.",w:"Pedra do Arpoador",q:"Pedra do Arpoador",p:[73.6,87.3]},
+    {n:"Sugarloaf, half on foot",f:"r-sugar",t:"There's a trail up Morro da Urca, the smaller hill in front. Half an hour through jungle, with little monkeys. From there we take the cable car the rest of the way.",w:"Trail starts at Praia Vermelha, Urca",q:"Trilha do Morro da Urca",p:[94.3,49]},
+    {n:"Jump off Pedra Bonita",f:"r-fly",t:"Tandem, each of us strapped to someone who does this every day. You run off the edge, go over the forest for about fifteen minutes and land on the beach at São Conrado. I'll go first if you want.",w:"Pedra Bonita ramp, São Conrado",q:"Rampa de voo livre Pedra Bonita",p:[9,83.2]},
+    {n:"The yellow tram",f:"r-lapa",t:"It goes over the top of the Lapa arches and up into Santa Teresa. We get off at Parque das Ruínas, a mansion that sat empty for forty years and is now a lookout, then have a drink at Agô.",w:"Santa Teresa",q:"Parque das Ruínas Santa Teresa",p:[73.5,20.5]}]},
+   {h:"Swim",it:[
+    {n:"Cachoeira do Horto",f:"r-fall",o:"50% 70%",t:"A swimming hole between two big stones, inside the national park. It's a short hike and the water is cold.",w:"Horto, Tijuca National Park",q:"Cachoeira do Horto",p:[32.9,61.6]},
+    {n:"Posto 9",f:"r-drink",o:"48% 50%",t:"The part of Ipanema everyone goes to. Two chairs, two caipirinhas, and that's the plan.",w:"Ipanema beach, lifeguard post 9",q:"Posto 9 Ipanema",p:[60,85.2]}]},
+   {h:"Eat",it:[
+    {n:"Garota de Ipanema",t:"The bar used to be called Veloso. In 1962 Tom Jobim and Vinícius de Moraes were sitting here when a girl walked past on her way to the beach, and they wrote the song. The sheet music is on the wall. Go for a beer, the food is only fine.",w:"Rua Vinícius de Moraes 49",q:"Garota de Ipanema bar",p:[61.5,77.3]},
+    {n:"Bar Urca",t:"Shrimp pastel and a cold beer, which you carry across the street and have on the sea wall with everyone else.",w:"Rua Cândido Gaffrée 205",q:"Bar Urca",p:[92,40]},
+    {n:"Café 18 do Forte",t:"Breakfast inside the old fort at the end of Copacabana, with the whole beach in front of you. Get the pão de queijo.",w:"Forte de Copacabana",q:"Café 18 do Forte Copacabana",p:[76,79.5]},
+    {n:"Tacacá do Norte",t:"Açaí the way people in the Amazon have it, without the sugar.",w:"Rua Barão do Flamengo",q:"Tacacá do Norte Flamengo",p:[80.7,33.1]}]},
+   {h:"Dance",it:[
+    {n:"Carioca da Gema",t:"An old house in Lapa with live samba and chorinho. This is the one we dress up for.",w:"Avenida Mem de Sá 79",q:"Carioca da Gema Lapa",p:[80.3,14]},
+    {n:"Pedra do Sal",t:"Samba outside, in the street, in the part of the port called Little Africa. It gets loud.",w:"Saúde",q:"Pedra do Sal Rio de Janeiro",p:[74.7,4.6]}]}],
+  before:"We watch Black Orpheus. It's from 1959, it's the Orpheus story moved to Rio during Carnival, and Jobim wrote some of the music.",
+  walk:[["r-p1","Sand in our shoes already."],["r-p2","The clouds come in gold. Then the path splits."],["r-p3","You can hear the drums before you can see the street."],["r-p4","We stay up here so long that we miss dinner."]],ways:["Down to the city","Stay up here"]},
+ bahamas:{p:"b",name:"Bahamas",sub:"The Exumas, not Nassau. It's a line of 365 small islands, and most of them have nobody on them.",
   hole:"--x:9.15%;--y:18.05%;--w:82.19%;--h:67.37%;--s:100%;--arch:0",c:"#a7a9c4",ci:"#1b1716",
-  things:[
-   ["b-pigs","Meet the swimming pigs","They live on the beach at Big Major Cay. When they hear a boat they swim out to see if you brought lunch.","35% 50%"],
-   ["b-reef","Snorkel into Thunderball Grotto","A sea cave near Staniel Cay, named after the Bond film. You swim in at low tide, look up, and the light comes down through the ceiling."],
-   ["b-ray","Spend a day at Chat 'N' Chill","A beach bar on Stocking Island that you can only reach by boat. Conch from the shack, volleyball we'll lose, and stingrays that wait in the shallows for leftovers.","50% 80%"],
-   ["b-cancer","Stand on the Tropic of Cancer","There's a marker on the steps down to the beach on Little Exuma. Afterwards, Santanna's down the road for lobster that Mr. Rolle catches and grills himself, and rum cake from Mommy's Bakery next door.","60% 60%"],
-   ["b-bar","Get left on a sandbar","At low tide the sea pulls back and there's an island that wasn't there before. We ask the boat to come back later."],
-   ["b-water","Float through Shroud Cay","It's inside the Exuma Cays Land and Sea Park, protected since 1958. There's a current there that carries you around like a whirlpool.","70% 50%"]],
-  also:[["Compass Cay","Nurse sharks gather around the dock."],["Allen's Cay","Rock iguanas, on their own island."],["The Fish Fry","Beach shacks outside George Town with fried fish and barbecue."],["Coco Plum Beach","Sand dollars at low tide, palm trees for shade."],["The resort itself","A cabana, a massage for two, dinner on the sand. Some of this trip should be nothing."]],
+  labels:[["Staniel Cay",45,30],["Exuma Cays",61,52],["Great Exuma",55,86],["Little Exuma",82,98]],cap:"All of the Exumas, top to bottom.",
+  pair:"This, but the sea.",
+  secs:[
+   {h:"Stay",it:[{n:"Grand Isle",f:"b-cabana",t:"On Emerald Bay. This is the pool, and the beach is right below it. There's a spa for the two of us, and a private chef if we want one night of that.",w:"Emerald Bay, Great Exuma",q:"Grand Isle Resort Exuma",p:[72.5,78.6]}]},
+   {h:"Take the boat",lead:"One long day. The boats leave from Barraterre, at the north end of Great Exuma, and work their way up the cays.",it:[
+    {n:"The pigs",f:"b-pigs",o:"35% 50%",t:"They live on the beach at Big Major Cay and swim out when they hear an engine.",w:"Big Major Cay",q:"Pig Beach Big Major Cay",p:[28.7,37.3]},
+    {n:"Thunderball Grotto",f:"b-reef",t:"A cave you swim into at low tide. Once you're inside you look up, and the light comes through holes in the ceiling. It's the one from the Bond movie.",w:"Next to Staniel Cay",q:"Thunderball Grotto",p:[37,37.8]},
+    {n:"A sandbar",f:"b-bar",t:"When the tide goes out there are islands that weren't there before. We get dropped on one with a cooler.",w:"Wherever the tide says",q:"Exuma Cays sandbar"},
+    {n:"Compass Cay",t:"Nurse sharks lie around the dock like dogs. They're used to people.",w:"North of Staniel Cay",q:"Compass Cay Marina",p:[27.5,26]},
+    {n:"Shroud Cay",f:"b-water",o:"70% 50%",t:"Farther up, inside the Land and Sea Park, which has been protected since 1958. There's a current through the middle that carries you around on your back.",w:"Exuma Cays Land and Sea Park",q:"Shroud Cay",p:[8.8,7]}]},
+   {h:"On the sand",it:[
+    {n:"Tropic of Cancer Beach",f:"b-cancer",o:"60% 60%",t:"The actual line runs through it. There's a marker on the steps down to the sand.",w:"Little Exuma",q:"Tropic of Cancer Beach Exuma",p:[90,89.6]},
+    {n:"Coco Plum Beach",f:"b-buoys",t:"Go when the tide is low and look for sand dollars.",w:"Great Exuma",q:"Coco Plum Beach Exuma",p:[65.2,74]}]},
+   {h:"Eat",it:[
+    {n:"Chat 'N' Chill",f:"b-ray",o:"50% 80%",t:"A beach bar on Stocking Island, so you take a water taxi to lunch. Conch burgers off the fire. The stingrays hang around the shack in the shallows waiting for scraps, and you can feed them.",w:"Stocking Island",q:"Chat N Chill Stocking Island",p:[84.6,82.6]},
+    {n:"Santanna's",t:"Grilled lobster on the water, run by the Rolle family. Mrs. Rolle started the bakery close by with her rum cake, so we save room.",w:"William's Town, Little Exuma",q:"Santanna's Bar and Grill Exuma",p:[96.2,96.4]},
+    {n:"Shirley's at the Fish Fry",t:"One of the shacks in the row outside George Town. Coconut grouper, then pie.",w:"George Town",q:"Shirley's at the Fish Fry Exuma",p:[78.6,91.2]}]}],
+  before:"We watch Thunderball so you can recognize the cave. It's from 1965 and the big fight at the end is underwater.",
   walk:[["b-p1","We leave our shoes at the top of the boardwalk.","50% 60%"],["b-p2","You float. I hold the towels. Then the beach goes two ways.","50% 35%"],["b-p3","Pink sky, sails down, nowhere to be.","50% 85%"],["b-p4","A whole row of empty chairs. We take two.","50% 80%"]],ways:["Get on the boat","Stay on the beach"]}
 };
 const KEYS=Object.keys(T),$=q=>document.querySelector(q),src=f=>`img/${f}.jpg`,at=p=>p?` style="object-position:${p}"`:"";
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+for(const d of Object.values(T)){let i=0;for(const s of d.secs){s.it.sort((a,b)=>!!b.f-!!a.f);for(const x of s.it)if(x.p)x.i=++i}}
 let seen=[];try{seen=JSON.parse(localStorage.getItem("doors")||"[]").filter(k=>T[k])}catch{}
 const all=()=>seen.length===KEYS.length;
 
@@ -172,20 +239,22 @@ $("#doors").innerHTML=KEYS.map(k=>{const d=T[k];return `<button class="door" id=
 
 function street(){
   for(const k of KEYS){const b=$("#door-"+k);b.classList.remove("open");b.classList.toggle("seen",seen.includes(k))}
-  $("#hint").innerHTML=all()?`<button class="txt" data-note>I left you a note</button>`:`<p>${["You can open all three, in any order.","Two more.","One more."][seen.length]}</p>`;
+  $("#hint").innerHTML=all()?`<button class="txt" data-note>I left you a note</button>`:`<p>${["Pick a door. You can open all three.","Two more.","One more."][seen.length]}</p>`;
 }
+const item=(x,k)=>`<article class="it${x.f?" thing":""}" id="stop-${x.i?k+x.i:"x"}">${x.f?`<img src="${src(x.f)}" alt="" loading="lazy"${at(x.o)}>`:""}<div><h4>${x.i?`<span class="n">${x.i}</span>`:""}<span>${x.n}</span></h4><p>${x.t}</p><a class="where" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener">${x.w}</a></div></article>`;
 function room(k){
   const d=T[k],rest=KEYS.filter(o=>o!==k);
-  const thing=([f,h,t,p])=>`<article class="thing"><img src="${src(f)}" alt="" loading="lazy"${at(p)}><div><h3>${h}</h3><p>${t}</p></div></article>`;
+  const sec=(s,i)=>{const f=s.it.filter(x=>x.f),r=s.it.filter(x=>!x.f);
+    return `<section class="sec"><h3>${s.h}</h3>${s.lead?`<p class="lead">${s.lead}</p>`:""}${f.length?`<div class="things">${f.map(x=>item(x,d.p)).join("")}</div>`:""}${r.length?`<div class="rows">${r.map(x=>item(x,d.p)).join("")}</div>`:""}</section>${i===1?`<div class="pair"><img src="${src("us-"+k+"1")}" alt="The two of us" loading="lazy"><p>${d.pair}</p></div>`:""}`};
   $("#room").innerHTML=`<nav class="bar gut"><button class="txt" data-go="">Back to the doors</button>${rest.map(o=>`<button class="txt" data-go="${o}">${T[o].name}</button>`).join("")}</nav>
   <img class="hero" src="${src(d.p+"-hero")}" alt="${d.name}">
   <div class="gut"><div class="wide"><div class="intro"><h2 tabindex="-1">${d.name}</h2><p>${d.sub}</p></div>
-   <div class="things">${d.things.slice(0,3).map(thing).join("")}</div>
-   <div class="pair"><img src="${src("us-"+k+"1")}" alt="The two of us" loading="lazy"></div>
-   <div class="things b">${d.things.slice(3).map(thing).join("")}</div>
-   <div class="also"><h3>Also</h3><ul>${d.also.map(([n,t])=>`<li><i>${n}.</i> ${t}</li>`).join("")}</ul></div></div></div>
+   <div class="mapwrap"><div class="map"><img src="img/map-${d.p}.svg" alt="Map of ${d.name} with numbered stops">${d.labels.map(([t,x,y])=>`<i style="left:${x}%;top:${y}%">${t}</i>`).join("")}${d.secs.flatMap(s=>s.it).filter(x=>x.p).map(x=>`<button class="pin" style="left:${x.p[0]}%;top:${x.p[1]}%" data-pin="${d.p+x.i}" aria-label="${x.i}, ${x.n}"><span class="n">${x.i}</span></button>`).join("")}</div>
+   <p class="mapcap"><span>${d.cap} Tap a number.</span><span>Map data © OpenStreetMap</span></p></div>
+   ${d.secs.map(sec).join("")}</div></div>
   <section class="walk gut" id="walk" style="--c:${d.c};--ci:${d.ci}"><div class="wide"><h3>Walk with me</h3><div class="stage" id="stage"></div></div></section>
-  <div class="gut"><div class="wide">${all()?`<button class="txt note-link" data-note>That was the last door. I left you a note.</button>`:""}
+  <div class="gut"><div class="wide"><section class="before"><h3>Before we go</h3><p>${d.before}</p></section>
+   ${all()?`<button class="txt note-link" data-note>That was the last door. I left you a note.</button>`:""}
    <div class="next">${rest.map(o=>`<button data-go="${o}"><span class="cell"><img src="${src("door-"+T[o].p)}" alt=""></span><b>${seen.includes(o)?"Back to":"Next,"} ${T[o].name}</b></button>`).join("")}<button data-go=""><span class="cell"><img src="${src("us-"+k+"2")}" alt="The two of us"></span><b>All three doors</b></button></div></div></div>`;
 }
 function walk(k){
@@ -223,9 +292,10 @@ async function enter(k){
   p.remove();busy=false;
 }
 document.addEventListener("click",e=>{
-  const h=e.target.closest(".door"),g=e.target.closest("[data-go]");
+  const h=e.target.closest(".door"),g=e.target.closest("[data-go]"),n=e.target.closest("[data-pin]");
   if(h)enter(h.dataset.k);
   else if(g)location.hash=g.dataset.go||"doors";
+  else if(n){const x=$("#stop-"+n.dataset.pin);document.querySelectorAll(".hit").forEach(o=>o.classList.remove("hit"));x.classList.add("hit");x.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"})}
   else if(e.target.closest("[data-note]")){$("#note").showModal();$("#note").scrollTop=0}
   else if(e.target.closest("#shut")||e.target.id==="note")$("#note").close();
 });
